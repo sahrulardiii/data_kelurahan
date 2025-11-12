@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Warga Baru</title>
+</head>
+<body>
+    <h1>Form Pendaftaran Warga Baru</h1>
+
+    <!-- Tampilkan pesan error jika form tidak valid -->
+    {% if form.errors %}
+        <div style="color: red;">
+            <p><strong>Terjadi kesalahan. Periksa kembali data Anda:</strong></p>
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Simpan</button>
+    </form>
+
+    <p>
+        <a href="{% url 'warga-list' %}">← Kembali ke Daftar Warga</a>
+    </p>
+</body>
+</html>
